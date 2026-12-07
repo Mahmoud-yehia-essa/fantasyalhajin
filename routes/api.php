@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdsController;
 use App\Http\Controllers\AppVersionController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CouponController;
@@ -72,6 +73,8 @@ Route::get('/answer/{id}',[QuestionController::class,'getQuestionAnswerApi']);
 Route::post('/news',[NewsController::class,'getNewsApi']);
 
 Route::post('/sliders',[SliderController::class,'getSlidersApi']);
+
+Route::match(['get', 'post'], '/ads', [AdsController::class, 'getAdsApi']);
 
 
 
@@ -294,5 +297,6 @@ Route::prefix('v2')->group(function () {
     Route::get('/get/price',[PriceController::class,'getAllPrice']);
     Route::post('/get/coupon',[CouponController::class,'getCouponByNameApi']);
     Route::get('/get/sponsor',[SponsorController::class,'getSponsor']);
+    Route::match(['get', 'post'], '/ads', [AdsController::class, 'getAdsApi']);
 });
 

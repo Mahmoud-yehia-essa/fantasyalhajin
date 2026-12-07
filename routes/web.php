@@ -734,9 +734,15 @@ Route::controller(GameController::class)->middleware(['checkUserRole','auth'])->
 
 Route::controller(AdsController::class)->middleware(['checkUserRole','auth'])->group(function(){
 
-    Route::get('/add/ads' , 'addAds')->name('add.ads');
+    Route::get('/all/ads', 'allAds')->name('all.ads');
+    Route::get('/add/ads', 'addAds')->name('add.ads');
+    Route::post('/add/ads', 'storeAds')->name('add.ads.store');
+    Route::get('/edit/ads/{id}', 'editAds')->name('edit.ads');
+    Route::post('/edit/ads', 'updateAds')->name('edit.ads.store');
+    Route::get('/delete/ads/{id}', 'deleteAds')->name('delete.ads');
+    Route::get('/ads/inactive/{id}', 'adsInactive')->name('inactive.ads');
+    Route::get('/ads/active/{id}', 'adsActive')->name('active.ads');
 
-    // addAds
 });
 
  // Report All Route

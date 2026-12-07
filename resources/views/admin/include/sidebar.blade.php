@@ -404,13 +404,24 @@
 
 
         <li>
-            <a href="{{route('add.ads')}}">
+            <a href="javascript:;" class="has-arrow">
                 <div class="parent-icon">
                     <ion-icon name="megaphone-outline"></ion-icon>
-
                 </div>
-                <div class="menu-title">ادارة الإعلانات</div>
+                <div class="menu-title">الإعلانات</div>
             </a>
+            <ul>
+                <li>
+                    <a href="{{ route('all.ads') }}">
+                        <i class='bx bx-radio-circle'></i>عرض الإعلانات
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('add.ads') }}">
+                        <i class='bx bx-radio-circle'></i>إضافة إعلان جديد
+                    </a>
+                </li>
+            </ul>
         </li>
 
 
